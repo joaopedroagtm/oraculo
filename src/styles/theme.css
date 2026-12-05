@@ -1,13 +1,19 @@
 /* Variáveis do Sistema de Design */
 
 :root {
-  /* Fundo Escuro Puro / Obsidian  */
+  /* Fundo Escuro Puro / Obsidian */
   --space-void: #000000;
   --space-deep: #050507;
   --space-night: #090a0d;
   --space-cosmic: #101115;
-  --space-surface: rgba(10, 10, 14, 0.82);
-  --space-card: rgba(16, 17, 22, 0.78);
+  --space-surface: rgba(12, 13, 18, 0.86);
+  --space-card: rgba(16, 18, 24, 0.86);
+  --surface-elevated: rgba(24, 27, 36, 0.92);
+  --surface-inset: rgba(255, 255, 255, 0.04);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --shadow-card: 0 8px 28px rgba(0, 0, 0, 0.45), 0 1px 0 rgba(255, 255, 255, 0.06) inset;
+  --shadow-elevated: 0 16px 40px rgba(0, 0, 0, 0.65), 0 1px 0 rgba(255, 255, 255, 0.1) inset;
 
   /* Concreto, Cimento & Textura Mineral Brutalista */
   --concrete-900: #0d0e12;
@@ -51,18 +57,20 @@
   --lunar-glow: rgba(255, 255, 255, 0.85);
   --solar-gold: #fcd34d;
 
-  /* Tipografia: Apple SF Pro / Plus Jakarta Sans + Serrilhada Playfair Display */
+  /* Tipografia: SF Pro / Plus Jakarta Sans + Display opcional + Mono para dados técnicos */
   --font-serif: 'Playfair Display', -apple-system-ui-serif, 'New York', Georgia, serif;
   --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Plus Jakarta Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  --font-hud: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Plus Jakarta Sans', sans-serif;
+  --font-hud: var(--font-sans);
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Bordas de Liquid Glass & Sombras Mac */
-  --border-glass: 1px solid rgba(255, 255, 255, 0.1);
-  --border-glass-blue: 1px solid rgba(203, 213, 225, 0.22);
-  --border-glass-pink: 1px solid rgba(251, 207, 232, 0.35);
+  /* Bordas & Raios Concêntricos */
+  --border-glass: 1px solid rgba(255, 255, 255, 0.09);
+  --border-glass-blue: 1px solid rgba(203, 213, 225, 0.18);
+  --border-glass-pink: 1px solid rgba(251, 207, 232, 0.3);
 
   --radius-sm: 8px;
-  --radius-md: 14px;
+  --radius-control: 10px;
+  --radius-md: 16px;
   --radius-lg: 20px;
-  --radius-portal: 28px 28px 16px 16px;
+  --radius-portal: 20px;
 }

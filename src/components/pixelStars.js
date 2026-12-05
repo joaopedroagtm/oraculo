@@ -66,14 +66,14 @@ export class PixelStarsBackground {
 
   createStars() {
     this.stars = [];
-    // Densidade de estrelas equilibrada e suave
+    // Densidade mais rica e nítida para manter o céu visível no celular
     const area = this.width * this.height;
-    const starCount = Math.max(45, Math.min(140, Math.floor(area / 9000)));
+    const starCount = Math.max(70, Math.min(220, Math.floor(area / 4500)));
 
     for (let i = 0; i < starCount; i++) {
       const color = this.starColors[Math.floor(Math.random() * this.starColors.length)];
-    
-      const shapeType = Math.random() < 0.65 ? 0 : Math.random() < 0.88 ? 1 : 2;
+
+      const shapeType = Math.random() < 0.62 ? 0 : Math.random() < 0.88 ? 1 : 2;
 
       this.stars.push({
         x: Math.floor(Math.random() * this.width),
@@ -81,9 +81,9 @@ export class PixelStarsBackground {
         size: shapeType === 0 ? 2 : shapeType === 1 ? 3 : 4,
         shapeType,
         color,
-        baseAlpha: 0.15 + Math.random() * 0.25,
-        maxAlpha: 0.75 + Math.random() * 0.25,
-        twinkleSpeed: 0.0015 + Math.random() * 0.003,
+        baseAlpha: 0.28 + Math.random() * 0.28,
+        maxAlpha: 0.85 + Math.random() * 0.15,
+        twinkleSpeed: 0.0014 + Math.random() * 0.0026,
         twinklePhase: Math.random() * Math.PI * 2
       });
     }
@@ -111,13 +111,13 @@ export class PixelStarsBackground {
       decay: 0.016 + Math.random() * 0.01
     });
 
-    // Próxima estrela cadente em 3.5s a 7s
-    this.nextShootingStarTime = Date.now() + 3500 + Math.random() * 3500;
+    // Próxima estrela cadente em 2.5s a 5.5s
+    this.nextShootingStarTime = Date.now() + 2500 + Math.random() * 3000;
   }
 
   drawGrid() {
 
-    this.ctx.fillStyle = 'rgba(255, 255, 255, 0.038)';
+    this.ctx.fillStyle = 'rgba(255, 255, 255, 0.052)';
     const dotSize = 1;
     for (let x = 0; x < this.width; x += this.gridSpacing) {
       for (let y = 0; y < this.height; y += this.gridSpacing) {
@@ -193,9 +193,18 @@ export class PixelStarsBackground {
     // Grid de pixels
     this.drawGrid();
 
-    // Estrelas piscantes
+    const prefersReducedMotion = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+    // Estrelas piscantes (estáticas sob reduced-motion)
     for (let i = 0; i < this.stars.length; i++) {
-      this.drawStar(this.stars[i], now);
+      this.drawStar(this.stars[i], prefersReducedMotion ? 0 : now);
+    }
+
+    if (prefersReducedMotion) {
+      this.ctx.globalAlpha = 1.0;
+      this.isRunning = false;
+      this.animationFrameId = null;
+      return;
     }
 
     // Spawn e desenho de estrelas cadentes

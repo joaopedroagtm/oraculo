@@ -346,19 +346,19 @@ export class WorkoutHeatmap {
               <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
               </svg>
-              REPOUSO DO GUERREIRO
+              Descanso
             </span>
           `}
         </div>
         <p class="inspector-text">
           ${selectedDay.isCompleted ? `
-            <strong>✓ Treino Concluído:</strong> Você realizou e registrou ${selectedDay.workouts.length} sessão(ões) neste dia. Este pilar está erguido e sua constância semanal fortalecida!
+            <strong>✓ Treino concluído:</strong> Você registrou ${selectedDay.workouts.length} sessão(ões) neste dia e manteve sua constância semanal.
           ` : selectedDay.isToday ? `
-            <strong>Pilar de Hoje:</strong> Inicie e conclua sua sessão de treino hoje para erguer esta coluna com chamas sagradas no templo!
+            <strong>Treino de hoje:</strong> Conclua sua sessão hoje para registrar este dia na sua sequência semanal.
           ` : selectedDay.isFuture ? `
-            <strong>Pilar Futuro:</strong> O santuário aguarda a sua jornada para os próximos dias da semana.
+            <strong>Próximos dias:</strong> Dia reservado para os próximos treinos da semana.
           ` : `
-            <strong>Descanso & Recuperação:</strong> Dia de repouso dos tecidos musculares (ou sem treino registrado). O descanso reconstrói as fibras para o próximo treino.
+            <strong>Descanso e recuperação:</strong> Dia sem treino registrado. O descanso recupera os músculos para a próxima sessão.
           `}
         </p>
       </div>
@@ -459,35 +459,35 @@ export class WorkoutHeatmap {
             <line x1="12" y1="11" x2="12" y2="18" />
             <line x1="18" y1="11" x2="18" y2="18" />
           </svg>
-          PILAR DE ${day.fullName.toUpperCase()} (${day.dayNum} ${day.monthStr.toUpperCase()})
+          ${day.fullName} (${day.dayNum} ${day.monthStr})
         </span>
         ${day.isCompleted ? `
-          <span class="inspector-status-pill completed">✓ TREINO CONCLUÍDO</span>
+          <span class="inspector-status-pill completed">✓ Treino concluído</span>
         ` : day.isToday ? `
           <span class="inspector-status-pill ready">
             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display: inline-block; vertical-align: -1px; margin-right: 4px; filter: drop-shadow(0 0 3px currentColor);">
               <circle cx="12" cy="12" r="10"></circle>
               <polyline points="12 6 12 12 16 14"></polyline>
-            </svg>AGUARDANDO TREINO HOJE
+            </svg>Aguardando hoje
           </span>
         ` : `
           <span class="inspector-status-pill rest" style="display: inline-flex; align-items: center; gap: 4px;">
             <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
               <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
             </svg>
-            REPOUSO DO GUERREIRO
+            Descanso
           </span>
         `}
       </div>
       <p class="inspector-text">
         ${day.isCompleted ? `
-          <strong>✓ Treino Concluído:</strong> Você realizou e registrou ${day.workouts.length} sessão(ões) neste dia. Este pilar está erguido e sua constância semanal fortalecida!
+          <strong>✓ Treino concluído:</strong> Você registrou ${day.workouts.length} sessão(ões) neste dia e manteve sua constância semanal.
         ` : day.isToday ? `
-          <strong>Pilar de Hoje:</strong> Inicie e conclua sua sessão de treino hoje para erguer esta coluna com chamas sagradas no templo!
+          <strong>Treino de hoje:</strong> Conclua sua sessão hoje para registrar este dia na sua sequência semanal.
         ` : day.isFuture ? `
-          <strong>Pilar Futuro:</strong> O santuário aguarda a sua jornada para os próximos dias da semana.
+          <strong>Próximos dias:</strong> Dia reservado para os próximos treinos da semana.
         ` : `
-          <strong>Descanso & Recuperação:</strong> Dia de repouso dos tecidos musculares (ou sem treino registrado). O descanso reconstrói as fibras para o próximo treino.
+          <strong>Descanso e recuperação:</strong> Dia sem treino registrado. O descanso recupera os músculos para a próxima sessão.
         `}
       </p>
     `;

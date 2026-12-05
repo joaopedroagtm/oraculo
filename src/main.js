@@ -432,8 +432,8 @@ class AgiteMeApp {
     if (subtitleEl) {
       const p = this.profile || StorageService.getProfile();
       const rawName = (p && p.name) ? p.name.trim() : '';
-      const firstName = rawName ? rawName.split(/\s+/)[0] : 'Guerreiro';
-      subtitleEl.textContent = `Espaço pra focar no seu corpo, ${firstName}`;
+      const firstName = rawName ? rawName.split(/\s+/)[0] : 'Atleta';
+      subtitleEl.textContent = `Sua rotina e evolução, ${firstName}`;
     }
   }
 
@@ -469,8 +469,8 @@ class AgiteMeApp {
           this.renderCurrentTab();
           sound.playCheckSound();
           this.showCosmicModalAlert({
-            title: 'FOTO ATUALIZADA',
-            message: 'Foto do guerreiro atualizada com aura cósmica!',
+            title: 'Foto atualizada',
+            message: 'Foto de perfil salva com sucesso.',
             type: 'success'
           });
         } catch (err) {
@@ -546,7 +546,7 @@ class AgiteMeApp {
               </div>
             </div>
             <div class="drawer-user-meta" style="flex: 1; min-width: 0;">
-              <div class="drawer-user-name">${(profile.name && profile.name.trim()) ? profile.name : 'Guerreiro (Sem nome)'}</div>
+              <div class="drawer-user-name">${(profile.name && profile.name.trim()) ? profile.name : 'Atleta (Sem nome)'}</div>
               <div class="drawer-user-stats" style="display: flex; align-items: center; gap: 6px;">
                 <span style="color: #ffffff; display: inline-flex; align-items: center; gap: 3px;">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#f472b6" stroke-width="2.5"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 3.5z"/></svg>
@@ -714,11 +714,11 @@ class AgiteMeApp {
       </svg>
     `;
     let rankProgress = Math.min(100, Math.round((stats.totalWorkouts / 5) * 100));
-    let nextRankText = `${Math.max(1, 5 - stats.totalWorkouts)} treinos para Guerreiro de Aço`;
+    let nextRankText = `${Math.max(1, 5 - stats.totalWorkouts)} treinos para Nível Dedicado`;
 
     if (stats.totalWorkouts >= 30) {
       rankLevel = 4;
-      rankTitle = 'Titã';
+      rankTitle = 'Elite';
       rankBadgeColor = '#c084fc';
       rankBadgeSVG = `
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c084fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="filter: drop-shadow(0 0 6px rgba(192,132,252,0.8));">
@@ -726,10 +726,10 @@ class AgiteMeApp {
         </svg>
       `;
       rankProgress = 100;
-      nextRankText = 'Grau Máximo de Glória Atingido';
+      nextRankText = 'Nível máximo atingido';
     } else if (stats.totalWorkouts >= 15) {
       rankLevel = 3;
-      rankTitle = 'Guardião do Templo';
+      rankTitle = 'Atleta Avançado';
       rankBadgeColor = '#ec4899';
       rankBadgeSVG = `
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ec4899" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="filter: drop-shadow(0 0 6px rgba(236,72,153,0.8));">
@@ -743,10 +743,10 @@ class AgiteMeApp {
         </svg>
       `;
       rankProgress = Math.min(100, Math.round(((stats.totalWorkouts - 15) / 15) * 100));
-      nextRankText = `${30 - stats.totalWorkouts} treinos para Titã do Cosmos`;
+      nextRankText = `${30 - stats.totalWorkouts} treinos para Elite`;
     } else if (stats.totalWorkouts >= 5) {
       rankLevel = 2;
-      rankTitle = 'Guerreiro de Aço';
+      rankTitle = 'Atleta Dedicado';
       rankBadgeColor = '#fbbf24';
       rankBadgeSVG = `
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="filter: drop-shadow(0 0 6px rgba(251,191,36,0.8));">
@@ -759,7 +759,7 @@ class AgiteMeApp {
         </svg>
       `;
       rankProgress = Math.min(100, Math.round(((stats.totalWorkouts - 5) / 10) * 100));
-      nextRankText = `${15 - stats.totalWorkouts} treinos para Guardião do Templo`;
+      nextRankText = `${15 - stats.totalWorkouts} treinos para Atleta Avançado`;
     }
 
     // Insígnias / Badges
@@ -767,10 +767,10 @@ class AgiteMeApp {
       {
         id: 'first-workout',
         iconSVG: `
-          <img src="./favicon.png" alt="Primeiro Templo" style="width: 26px; height: 26px; border-radius: 8px; object-fit: contain; filter: drop-shadow(0 0 6px rgba(56,189,248,0.6)); display: block;" />
+          <img src="./favicon.png" alt="Primeiro Treino" style="width: 26px; height: 26px; border-radius: 8px; object-fit: contain; display: block;" />
         `,
-        title: 'Primeiro Templo',
-        desc: 'Completou o 1º treino no templo',
+        title: 'Primeiro Treino',
+        desc: 'Completou a primeira sessão de treino',
         unlocked: stats.totalWorkouts >= 1
       },
       {
@@ -781,8 +781,8 @@ class AgiteMeApp {
             <circle cx="12" cy="12" r="3" fill="rgba(192,132,252,0.35)"/>
           </svg>
         `,
-        title: 'Comunhão',
-        desc: 'Consultou a sabedoria do Oráculo',
+        title: 'Consulta ao Oráculo',
+        desc: 'Trocou mensagens com o Oráculo de treino',
         unlocked: (StorageService.getChatHistory().length > 1 || StorageService.getChatSessions().length > 0)
       },
       {
@@ -817,17 +817,17 @@ class AgiteMeApp {
 
     container.innerHTML = `
       <div style="padding: 16px 18px 80px;">
-        <!-- Cabeçalho do Templo -->
+        <!-- Cabeçalho do Perfil -->
         <div style="margin-bottom: 14px;">
           <h2 style="font-family: var(--font-carved); font-size: 1.35rem; color: #fff; margin-bottom: 2px;">
-            MEU TEMPLO
+            Meu Perfil
           </h2>
           <p style="font-size: 0.78rem; color: var(--concrete-300);">
-            Seu santuário pessoal, perfil, insígnias e conquistas sagradas.
+            Métricas corporais, nível, conquistas e preferências.
           </p>
         </div>
 
-        <!-- 1. SABEDORIA DO DIA (Topo do Templo) -->
+        <!-- 1. DICA DO ORÁCULO -->
         <section class="energy-oracle-banner" style="margin-bottom: 14px;">
           <div class="oracle-banner-header">
             <div class="oracle-tag-group">
@@ -836,11 +836,11 @@ class AgiteMeApp {
                   <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
                 </svg>
               </span>
-              <span class="oracle-quote-tag">SABEDORIA DO DIA</span>
+              <span class="oracle-quote-tag">Nota do Oráculo</span>
             </div>
-            <button class="oracle-cycle-btn" id="btn-refresh-oracle" type="button" title="Invocar novo ensinamento">
+            <button class="oracle-cycle-btn" id="btn-refresh-oracle" type="button" title="Ver outra dica">
               <span class="cycle-arrow">↺</span>
-              <span class="cycle-label">Nova profecia</span>
+              <span class="cycle-label">Outra dica</span>
             </button>
           </div>
           <div class="oracle-quote-text" id="templo-oracle-quote">
@@ -848,12 +848,12 @@ class AgiteMeApp {
           </div>
         </section>
 
-        <!-- 2. CARTÃO DE PERFIL DO GUERREIRO (Métricas kg, cm, IMC) -->
-        <div class="stone-panel" style="margin-bottom: 14px; border: 1px solid rgba(255, 255, 255, 0.1); background: rgba(14, 16, 24, 0.85); box-shadow: 0 4px 20px rgba(0,0,0,0.5);">
+        <!-- 2. CARTÃO DE PERFIL (Métricas kg, cm, IMC) -->
+        <div class="stone-panel" style="margin-bottom: 14px;">
           <div class="templo-warrior-card-header">
             <div class="warrior-header-left">
               <h3 class="warrior-header-title">
-                ${(p.name && p.name.trim()) ? p.name : 'Guerreiro Cósmico'}
+                ${(p.name && p.name.trim()) ? p.name : 'Atleta'}
               </h3>
               <div class="warrior-header-sub">
                 ${isBioConfigured ? `
@@ -875,18 +875,18 @@ class AgiteMeApp {
             </button>
           </div>
 
-          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; background: rgba(0,0,0,0.35); padding: 10px 8px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.04);">
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.06);">
             <div>
-              <div style="font-family: var(--font-hud); font-size: 1.1rem; color: #fff;">${weightDisplay}</div>
-              <div style="font-size: 0.65rem; color: var(--concrete-400); text-transform: uppercase;">Peso</div>
+              <div style="font-family: var(--font-sans); font-variant-numeric: tabular-nums; font-size: 1.1rem; font-weight: 700; color: #fff;">${weightDisplay}</div>
+              <div style="font-size: 0.68rem; color: var(--concrete-400);">Peso</div>
             </div>
             <div>
-              <div style="font-family: var(--font-hud); font-size: 1.1rem; color: #fff;">${heightDisplay}</div>
-              <div style="font-size: 0.65rem; color: var(--concrete-400); text-transform: uppercase;">Altura</div>
+              <div style="font-family: var(--font-sans); font-variant-numeric: tabular-nums; font-size: 1.1rem; font-weight: 700; color: #fff;">${heightDisplay}</div>
+              <div style="font-size: 0.68rem; color: var(--concrete-400);">Altura</div>
             </div>
             <div>
-              <div style="font-family: var(--font-hud); font-size: 1.1rem; color: #ffffff;">${imc}</div>
-              <div style="font-size: 0.65rem; color: var(--concrete-400); text-transform: uppercase;">IMC</div>
+              <div style="font-family: var(--font-sans); font-variant-numeric: tabular-nums; font-size: 1.1rem; font-weight: 700; color: #ffffff;">${imc}</div>
+              <div style="font-size: 0.68rem; color: var(--concrete-400);">IMC</div>
             </div>
           </div>
         </div>
@@ -900,11 +900,11 @@ class AgiteMeApp {
               </div>
               <div>
                 <div style="display: flex; align-items: center; gap: 6px;">
-                  <span style="font-size: 0.65rem; color: var(--concrete-400); text-transform: uppercase; font-family: var(--font-hud); letter-spacing: 1px;">
-                    PATENTE
+                  <span style="font-size: 0.68rem; color: var(--concrete-400); font-family: var(--font-sans); font-weight: 600;">
+                    Nível
                   </span>
-                  <span style="font-size: 0.62rem; padding: 1px 6px; border-radius: 4px; background: rgba(56,189,248,0.12); color: #7dd3fc; font-weight: 700; font-family: var(--font-hud);">
-                    GRAU ${rankLevel}/4
+                  <span style="font-size: 0.66rem; padding: 1px 7px; border-radius: 999px; background: rgba(56,189,248,0.12); color: #7dd3fc; font-weight: 700; font-family: var(--font-sans); font-variant-numeric: tabular-nums;">
+                    ${rankLevel}/4
                   </span>
                 </div>
                 <div style="font-family: var(--font-serif); font-size: 1.22rem; font-weight: 700; color: #fff; margin-top: 1px; letter-spacing: 0.2px;">
@@ -912,7 +912,7 @@ class AgiteMeApp {
                 </div>
               </div>
             </div>
-            <button id="btn-rank-info-modal" type="button" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: var(--concrete-300); border-radius: 999px; padding: 5px 12px; font-size: 0.68rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 5px; transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);" title="Entender o sistema de patentes e insígnias">
+            <button id="btn-rank-info-modal" type="button" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: var(--concrete-300); border-radius: 999px; padding: 5px 12px; font-size: 0.68rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 5px; transition: background-color 0.2s ease, transform 0.15s ease-out;" title="Entender níveis e conquistas">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="10"/>
                 <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
@@ -948,8 +948,8 @@ class AgiteMeApp {
             </span>
           </div>
 
-          <p style="font-size: 0.72rem; color: var(--concrete-400); margin: 0 0 12px; line-height: 1.4;">
-            <strong>Medalhas de honra</strong> concedidas por cumprir feitos específicos de constância, carga e exploração.
+          <p style="font-size: 0.74rem; color: var(--concrete-400); margin: 0 0 12px; line-height: 1.4;">
+            Conquistas desbloqueadas por constância, volume acumulado e variedade nos treinos.
           </p>
 
           <div class="templo-badges-list">
@@ -1027,10 +1027,10 @@ class AgiteMeApp {
           sound.playTapSound();
           if ('vibrate' in navigator) navigator.vibrate(25);
           
-          const statusTitle = badge.unlocked ? 'STATUS: DESBLOQUEADA' : 'STATUS: BLOQUEADA';
+          const statusTitle = badge.unlocked ? 'Conquistada' : 'Bloqueada';
           const statusText = badge.unlocked
-            ? 'Consagrada no santuário através dos seus treinos no templo.'
-            : 'Bloqueada no momento. Continue treinando para forjar este feito marcial.';
+            ? 'Desbloqueada no seu histórico de treinos.'
+            : 'Bloqueada no momento. Continue treinando para desbloquear esta conquista.';
           const statusColor = badge.unlocked ? '#38bdf8' : 'var(--concrete-400)';
           const statusBg = badge.unlocked ? 'rgba(56, 189, 248, 0.08)' : 'rgba(255, 255, 255, 0.03)';
           const statusBorder = badge.unlocked ? 'rgba(56, 189, 248, 0.25)' : 'rgba(255, 255, 255, 0.08)';
@@ -1096,36 +1096,28 @@ class AgiteMeApp {
 
       const rawName = (p.name && p.name.trim()) ? p.name.trim() : '';
       const isNamed = rawName && rawName.toLowerCase() !== 'guerreiro (sem nome)' && rawName.toLowerCase() !== 'guerreiro cósmico';
-      const displayName = isNamed ? rawName : 'Guerreiro(a)';
+      const displayName = isNamed ? rawName : '';
+      const greetingTitle = displayName ? `${greetingTime}, ${displayName}` : greetingTime;
 
       // Nenhum treino em andamento: exibe seletor de rotina para iniciar
       container.innerHTML = `
-        <div style="padding: 16px 18px 28px; text-align: center;">
-          <!-- Totem do Portal Cósmico Interativo com Anéis Orbitais e Favicon Sagrado -->
+        <div style="padding: 14px 18px 28px; text-align: center;">
+          <!-- Totem do Portal Interativo com Favicon -->
           <div class="portal-totem-wrapper">
-            <div class="portal-totem-interactive" id="treino-portal-totem" title="Toque para canalizar a energia cósmica!">
+            <div class="portal-totem-interactive" id="treino-portal-totem" title="Oráculo">
               <div class="totem-aura-glow"></div>
               <div class="totem-orbital-ring"></div>
               <div class="totem-center-arch">
-                <img src="./favicon.png" alt="Portal Cósmico" class="totem-favicon-img" />
+                <img src="./favicon.png" alt="AGiTe-Me!" class="totem-favicon-img" />
               </div>
-            </div>
-            
-            <div style="margin-top: 10px;">
-              <span style="display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12); font-size: 0.68rem; color: #e2e8f0; font-weight: 700; letter-spacing: 0.5px;">
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" fill="currentColor"/>
-                </svg>
-                Seja bem vindo ao Oráculo
-              </span>
             </div>
           </div>
 
-          <h2 style="font-family: var(--font-carved); font-size: 1.4rem; color: #fff; margin-bottom: 4px; letter-spacing: 0.5px;">
-            ${greetingTime}, ${displayName}!
+          <h2 style="font-family: var(--font-carved); font-size: 1.4rem; color: #fff; margin: 8px 0 4px; letter-spacing: -0.01em;">
+            ${greetingTitle}
           </h2>
-          <p style="font-size: 0.82rem; color: var(--concrete-300); margin-bottom: 12px;">
-            Escolha sua divisão e inicie o portal de hoje.
+          <p style="font-size: 0.84rem; color: var(--concrete-300); margin-bottom: 14px;">
+            Escolha sua divisão e comece o treino de hoje.
           </p>
           <div style="margin-bottom: 16px;">
             <button type="button" class="treino-calendar-jump-pill" id="btn-jump-treino-cal">
@@ -1136,7 +1128,6 @@ class AgiteMeApp {
                 <line x1="3" y1="10" x2="21" y2="10"></line>
               </svg>
               <span>Calendário de Fotos & Treinos</span>
-              <span class="jump-arrow">↓</span>
             </button>
           </div>
 
@@ -1156,7 +1147,7 @@ class AgiteMeApp {
                 <div class="portal-living-card ${isSuggested ? 'is-suggested-today' : 'is-compact-portal'}" data-routine-id="${routine.id}" style="--portal-accent: ${accent};" title="Toque para iniciar ${routine.title}">
                   <div class="portal-top-bar">
                     <div class="portal-badge-chip">
-                      <span>${isSuggested ? 'SUGERIDO HOJE' : routine.code}</span>
+                      <span>${isSuggested ? 'Sugerido hoje' : routine.code}</span>
                     </div>
                     <div class="portal-top-right-chips">
                       <div class="portal-time-chip">
@@ -1173,7 +1164,7 @@ class AgiteMeApp {
                   </div>
 
                   <div class="portal-title-row">
-                    <div class="portal-living-subtitle">${routine.focus || routine.subtitle || 'TREINO ESTRUTURADO'}</div>
+                    <div class="portal-living-subtitle">${routine.focus || routine.subtitle || 'Treino estruturado'}</div>
                     <h3 class="portal-living-title">${routine.title}</h3>
                   </div>
 
@@ -1196,7 +1187,7 @@ class AgiteMeApp {
                   <!-- Lista/Accordion de Exercícios do Portal com Troca Rápida -->
                   <div class="portal-exercises-preview" onclick="event.stopPropagation()">
                     <div class="portal-exercises-preview-header">
-                      <span class="portal-ex-preview-title">MOVIMENTOS (${routine.exercises ? routine.exercises.length : 0})</span>
+                      <span class="portal-ex-preview-title">Exercícios (${routine.exercises ? routine.exercises.length : 0})</span>
                       <button class="btn-toggle-portal-exercises" data-toggle-portal-ex="${routine.id}" type="button">
                         <span>Personalizar</span>
                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
@@ -1245,11 +1236,7 @@ class AgiteMeApp {
                       <span>Prévia</span>
                     </button>
                     <button class="portal-launch-btn" type="button" data-start-routine="${routine.id}">
-                      <span>${isSuggested ? 'INICIAR HOJE' : 'INICIAR'}</span>
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="5" y1="12" x2="19" y2="12"/>
-                        <polyline points="12 5 19 12 12 19"/>
-                      </svg>
+                      <span>${isSuggested ? 'Iniciar treino' : 'Iniciar'}</span>
                     </button>
                   </div>
                 </div>
@@ -1284,7 +1271,7 @@ class AgiteMeApp {
 
               ${otherRoutines.length > 0 ? `
                 <div class="other-portals-section-header">
-                  <span>OUTROS PORTAIS DA DIVISÃO (${otherRoutines.length})</span>
+                  <span>Outros treinos da divisão (${otherRoutines.length})</span>
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 12px;">
                   ${otherRoutines.map(r => renderPortalCard(r, false)).join('')}
@@ -1302,7 +1289,7 @@ class AgiteMeApp {
       const treinoCalMount = container.querySelector('#treino-photo-calendar-mount');
       if (treinoCalMount) {
         new WorkoutPhotoCalendar(treinoCalMount, StorageService.getHistory(), {
-          title: 'CALENDÁRIO DE TREINOS',
+          title: 'Calendário de treinos',
           subtitle: 'Toque no dia para ver foto, legenda e detalhes da sessão',
           onSelectDay: (_, dayItems) => {
             this.openWorkoutDetailsModal(dayItems[0], dayItems);
@@ -1341,8 +1328,8 @@ class AgiteMeApp {
           e.stopPropagation();
           const portalId = btn.getAttribute('data-delete-portal');
           const ok = await this.showCosmicConfirm({
-            title: 'EXCLUIR PORTAL',
-            message: 'Deseja remover este portal personalizado da sua divisão?',
+            title: 'Excluir treino',
+            message: 'Deseja remover este treino personalizado da sua divisão?',
             confirmText: 'Excluir',
             cancelText: 'Cancelar',
             isDestructive: true
@@ -1470,7 +1457,7 @@ class AgiteMeApp {
           </div>
         </div>
         <button class="btn-finish-workout" id="btn-finish-workout">
-          CHECK-OUT
+          Finalizar
         </button>
       </div>
 
@@ -1967,9 +1954,9 @@ class AgiteMeApp {
               </svg>
             </div>
           </div>
-          <h2 class="celebration-title" style="margin-bottom: 6px;">FAZER CHECK-OUT?</h2>
+          <h2 class="celebration-title" style="margin-bottom: 6px;">Finalizar treino?</h2>
           <div class="celebration-subtitle" style="margin-bottom: 16px;">
-            Deseja finalizar o <strong>${title}</strong>, registrar as cargas e consagrar seu Streak?
+            Deseja encerrar <strong>${title}</strong>, salvar suas séries e registrar a sequência de hoje?
           </div>
 
           <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 14px;">
@@ -1977,10 +1964,10 @@ class AgiteMeApp {
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="20 6 9 17 4 12"/>
               </svg>
-              SIM, CONSAGRAR TREINO!
+              Concluir treino
             </button>
             <button class="btn-exercise-guide" id="btn-cancel-checkout" style="justify-content: center; padding: 10px;">
-              Continuar Treinando
+              Continuar treinando
             </button>
           </div>
         </div>
@@ -2576,7 +2563,7 @@ class AgiteMeApp {
               Só olhando
             </button>
             <button type="button" class="btn-enter-temple" id="btn-preview-start-now" style="flex: 2; padding: 12px;">
-              INICIAR ESTE PORTAL →
+              Iniciar treino
             </button>
           </div>
         </div>
@@ -2683,7 +2670,7 @@ class AgiteMeApp {
                 </svg>
               </div>
               <div>
-                <h3 class="swap-modal-heading">TROCAR EXERCÍCIO</h3>
+                <h3 class="swap-modal-heading">Trocar exercício</h3>
                 <small class="swap-modal-sub">Oráculo IA + Prévia com GIF</small>
               </div>
             </div>
@@ -2693,8 +2680,8 @@ class AgiteMeApp {
           <div id="swap-modal-content">
             <div class="swap-modal-loading">
               <div class="swap-orb-pulse"></div>
-              <div style="font-size: 0.88rem; color: #ffffff; font-weight: 600;">Sintonizando alternativas...</div>
-              <div style="font-size: 0.74rem; color: var(--concrete-300);">Buscando movimentos equivalentes para "${currentName}"</div>
+              <div style="font-size: 0.88rem; color: #ffffff; font-weight: 600;">Buscando alternativas...</div>
+              <div style="font-size: 0.74rem; color: var(--concrete-300);">Encontrando variações equivalentes para "${currentName}"</div>
             </div>
           </div>
         </div>
@@ -3097,10 +3084,10 @@ class AgiteMeApp {
     container.innerHTML = `
       <div style="padding: 16px 18px;">
         <h2 style="font-family: var(--font-carved); font-size: 1.35rem; color: #fff; margin-bottom: 4px;">
-          TEMPLO DA CONSTÂNCIA
+          Streaks & Histórico
         </h2>
         <p style="font-size: 0.8rem; color: var(--concrete-300); margin-bottom: 18px;">
-          Sua jornada registrada no concreto cósmico.
+          Sua sequência de treinos, carga acumulada e fotos registradas.
         </p>
 
         <!-- Estatísticas Visuais Pro no Topo (Cards com Medidores Gráficos) -->
@@ -3192,7 +3179,7 @@ class AgiteMeApp {
               </div>
             </div>
             <div class="stat-pro-val" style="color: #f472b6;">${stats.totalWorkouts}</div>
-            <div class="stat-pro-lbl">Sessões Batidas</div>
+            <div class="stat-pro-lbl">Treinos Concluídos</div>
             <span class="stat-pro-subtag" style="display: inline-flex; align-items: center; gap: 4px;">
               <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#f472b6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M2 9.5L12 4l10 5.5v1H2v-1z" />
@@ -3214,10 +3201,10 @@ class AgiteMeApp {
 
         <!-- Lista de Sessões Anteriores -->
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-          <h3 style="font-family: var(--font-hud); font-size: 0.82rem; color: var(--concrete-400); letter-spacing: 1.5px; text-transform: uppercase; margin: 0;">
-            HISTÓRICO DE SESSÕES
+          <h3 style="font-family: var(--font-sans); font-size: 0.82rem; font-weight: 600; color: var(--concrete-300); margin: 0;">
+            Histórico de sessões
           </h3>
-          <span style="font-size: 0.7rem; color: var(--concrete-400); font-family: var(--font-hud);">
+          <span style="font-size: 0.72rem; color: var(--concrete-400); font-family: var(--font-sans); font-variant-numeric: tabular-nums;">
             ${history.length} ${history.length === 1 ? 'registro' : 'registros'}
           </span>
         </div>
@@ -3225,7 +3212,7 @@ class AgiteMeApp {
         <div style="display: flex; flex-direction: column; gap: 10px;">
           ${history.length === 0 ? `
             <div class="stone-panel" style="text-align: center; color: var(--concrete-400); font-size: 0.85rem; padding: 24px;">
-              Nenhum treino consagrado ainda. Entre no templo para começar sua jornada!
+              Nenhum treino registrado ainda. Inicie uma sessão para começar seu histórico.
             </div>
           ` : history.map((item, index) => {
       const [y, m, d] = item.date ? item.date.split('-') : [];
@@ -3246,7 +3233,7 @@ class AgiteMeApp {
       }) : []);
 
       return `
-            <div class="stone-panel history-session-card" data-history-idx="${index}" style="cursor: pointer; transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); border: 1px solid rgba(255,255,255,0.08); padding: 13px 14px;">
+            <div class="stone-panel history-session-card" data-history-idx="${index}" style="cursor: pointer; transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.15s ease-out; border: 1px solid rgba(255,255,255,0.08); padding: 13px 14px;">
               <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;">
                 <div style="display: flex; align-items: flex-start; gap: 10px; min-width: 0; flex: 1;">
                   ${item.photoUrl ? `
@@ -3292,11 +3279,11 @@ class AgiteMeApp {
               ${exercisesList.length > 0 ? `
                 <div style="margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.06);">
                   <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-                    <span style="font-size: 0.64rem; color: var(--concrete-400); font-family: var(--font-hud); letter-spacing: 0.8px; text-transform: uppercase;">
-                      EXERCÍCIOS CONCLUÍDOS (${exercisesList.filter(e => e.isCompleted).length}/${exercisesList.length}):
+                    <span style="font-size: 0.68rem; color: var(--concrete-400); font-family: var(--font-sans); font-weight: 600; font-variant-numeric: tabular-nums;">
+                      Exercícios concluídos (${exercisesList.filter(e => e.isCompleted).length}/${exercisesList.length})
                     </span>
-                    <span style="font-size: 0.64rem; color: var(--neon-cyan); font-weight: 600; display: inline-flex; align-items: center; gap: 2px;">
-                      Ver detalhes ↗
+                    <span style="font-size: 0.68rem; color: var(--neon-cyan); font-weight: 600;">
+                      Ver detalhes
                     </span>
                   </div>
                   <div style="display: flex; flex-wrap: wrap; gap: 4px;">
@@ -3335,8 +3322,8 @@ class AgiteMeApp {
     const streaksCalMount = container.querySelector('#streaks-photo-calendar-mount');
     if (streaksCalMount) {
       new WorkoutPhotoCalendar(streaksCalMount, history, {
-        title: 'CALENDÁRIO DE FOTOS & STREAKS',
-        subtitle: 'Cada foto marca um dia vencido no templo',
+        title: 'Calendário de fotos e streaks',
+        subtitle: 'Toque em um dia para abrir foto e resumo do treino',
         onSelectDay: (_, dayItems) => {
           this.openWorkoutDetailsModal(dayItems[0], dayItems);
         }
@@ -3397,13 +3384,13 @@ class AgiteMeApp {
           
           <!-- Seletor de Abas no Topo do Oráculo (Opção A) -->
           <div class="oracle-subtabs-row" style="display: flex; gap: 6px; margin-bottom: 12px; background: rgba(0,0,0,0.4); padding: 4px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.08);">
-            <button id="btn-oracle-subtab-chat" class="oracle-subtab-btn ${this.currentOracleTab === 'chat' ? 'active' : ''}" style="flex: 1; padding: 8px 12px; border-radius: 9px; font-size: 0.74rem; font-weight: 700; cursor: pointer; border: none; transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 6px; background: ${this.currentOracleTab === 'chat' ? 'rgba(255,255,255,0.14)' : 'transparent'}; color: ${this.currentOracleTab === 'chat' ? '#ffffff' : 'var(--concrete-400)'}; border: ${this.currentOracleTab === 'chat' ? '1px solid rgba(255,255,255,0.3)' : '1px solid transparent'};">
+            <button id="btn-oracle-subtab-chat" class="oracle-subtab-btn ${this.currentOracleTab === 'chat' ? 'active' : ''}" style="flex: 1; padding: 8px 12px; border-radius: 9px; font-size: 0.74rem; font-weight: 700; cursor: pointer; border: none; transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.15s ease-out; display: flex; align-items: center; justify-content: center; gap: 6px; background: ${this.currentOracleTab === 'chat' ? 'rgba(255,255,255,0.14)' : 'transparent'}; color: ${this.currentOracleTab === 'chat' ? '#ffffff' : 'var(--concrete-400)'}; border: ${this.currentOracleTab === 'chat' ? '1px solid rgba(255,255,255,0.3)' : '1px solid transparent'};">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
               </svg>
               Conversa Atual
             </button>
-            <button id="btn-oracle-subtab-history" class="oracle-subtab-btn ${this.currentOracleTab === 'history' ? 'active' : ''}" style="flex: 1; padding: 8px 12px; border-radius: 9px; font-size: 0.74rem; font-weight: 700; cursor: pointer; border: none; transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 6px; background: ${this.currentOracleTab === 'history' ? 'rgba(255,255,255,0.14)' : 'transparent'}; color: ${this.currentOracleTab === 'history' ? '#ffffff' : 'var(--concrete-400)'}; border: ${this.currentOracleTab === 'history' ? '1px solid rgba(255,255,255,0.3)' : '1px solid transparent'};">
+            <button id="btn-oracle-subtab-history" class="oracle-subtab-btn ${this.currentOracleTab === 'history' ? 'active' : ''}" style="flex: 1; padding: 8px 12px; border-radius: 9px; font-size: 0.74rem; font-weight: 700; cursor: pointer; border: none; transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.15s ease-out; display: flex; align-items: center; justify-content: center; gap: 6px; background: ${this.currentOracleTab === 'history' ? 'rgba(255,255,255,0.14)' : 'transparent'}; color: ${this.currentOracleTab === 'history' ? '#ffffff' : 'var(--concrete-400)'}; border: ${this.currentOracleTab === 'history' ? '1px solid rgba(255,255,255,0.3)' : '1px solid transparent'};">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="10"></circle>
                 <polyline points="12 6 12 12 16 14"></polyline>
@@ -3443,14 +3430,14 @@ class AgiteMeApp {
                     ORÁCULO
                   </div>
                   <div style="font-size: 0.68rem; color: var(--concrete-300);">
-                    Memória ativa • ${(p.name && p.name.trim()) ? p.name : 'Guerreiro'} • ${(p.hasConfiguredBio && p.weight) ? p.weight + 'kg • ' : ''}${stats.currentStreak}d Streak
+                    Memória ativa • ${(p.name && p.name.trim()) ? p.name : 'Atleta'} • ${(p.hasConfiguredBio && p.weight) ? p.weight + 'kg • ' : ''}${stats.currentStreak}d Streak
                   </div>
                 </div>
               </div>
 
               <!-- Ações da Conversa Atual: Novo Chat (+) & Limpar -->
               <div style="display: flex; gap: 6px; align-items: center;">
-                <button id="btn-new-oracle-chat" title="Iniciar Nova Conversa (arquiva a atual no histórico)" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.22); color: #ffffff; border-radius: 6px; padding: 4px 8px; font-size: 0.68rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 4px; transition: all 0.2s;">
+                <button id="btn-new-oracle-chat" title="Iniciar Nova Conversa (arquiva a atual no histórico)" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.22); color: #ffffff; border-radius: 6px; padding: 4px 8px; font-size: 0.68rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 4px; transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.15s ease-out;">
                   <span style="font-weight: 900; font-size: 0.8rem;">+</span> Novo Chat
                 </button>
                 <button id="btn-clear-chat" title="Limpar conversa atual" class="oracle-chat-clear-btn">
@@ -3492,7 +3479,7 @@ class AgiteMeApp {
                 </svg>
                 Dor vs Lesão
               </button>
-              <button class="oracle-prompt-chip" data-prompt="Como está meu histórico e evolução no templo?">
+              <button class="oracle-prompt-chip" data-prompt="Como está meu histórico e minha evolução nos treinos?">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <line x1="18" y1="20" x2="18" y2="10"/>
                   <line x1="12" y1="20" x2="12" y2="4"/>
@@ -3599,7 +3586,7 @@ class AgiteMeApp {
 
                           <div style="display: flex; justify-content: flex-end;">
                             <button class="btn-resume-session btn-enter-temple" data-session-id="${sess.id}" style="padding: 6px 14px; font-size: 0.72rem;">
-                              Abrir Conversa ↗
+                              Abrir conversa
                             </button>
                           </div>
                         </div>
@@ -3679,9 +3666,9 @@ class AgiteMeApp {
     if (btnClearAllSessions) {
       btnClearAllSessions.addEventListener('click', async () => {
         const ok = await this.showCosmicConfirm({
-          title: 'LIMPAR TODO O HISTÓRICO',
-          message: 'Deseja apagar permanentemente todas as conversas salvas no templo?',
-          confirmText: 'Apagar Todas',
+          title: 'Limpar histórico',
+          message: 'Deseja apagar permanentemente todas as conversas salvas?',
+          confirmText: 'Apagar tudo',
           cancelText: 'Cancelar',
           isDestructive: true
         });
@@ -3700,13 +3687,13 @@ class AgiteMeApp {
 
     // Se estiver vazio, inicia com mensagem de boas-vindas acolhedora do Oráculo
     if (!chatHistory || chatHistory.length === 0) {
-      const warriorName = (p.name && p.name.trim()) ? p.name : 'do Templo';
-      const warriorGoal = p.goal || 'hipertrofia';
+      const userName = (p.name && p.name.trim()) ? p.name.trim() : '';
+      const userGoal = p.goal || 'hipertrofia';
       chatHistory = [
         {
           id: 'msg-welcome',
           sender: 'oracle',
-          text: `Saudações, guerreiro(a) **${warriorName}**! Eu sou o Oráculo do Templo Cósmico.\n\nTenho acesso à sua biometria (**${p.weight || 75}kg**, foco em **${warriorGoal}**), aos seus **${stats.currentStreak} dias de sequência** e ao seu histórico no templo. Como posso guiar seu treino ou sua evolução hoje?`,
+          text: `Olá${userName ? `, **${userName}**` : ''}! Eu sou o **Oráculo**, seu assistente de treino.\n\nTenho acesso aos seus dados (**${p.weight || 75}kg**, foco em **${userGoal}**), aos seus **${stats.currentStreak} dias de sequência** e ao seu histórico de treinos. Como posso ajudar hoje?`,
           timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
           source: hasApiKey ? 'gemini' : 'local'
         }
@@ -3800,7 +3787,7 @@ class AgiteMeApp {
         <div class="oracle-typing-dots">
           <span></span><span></span><span></span>
         </div>
-        <span style="font-size: 0.72rem; color: var(--concrete-300);">Sintonizando frequências do templo...</span>
+        <span style="font-size: 0.72rem; color: var(--concrete-300);">Analisando seu histórico e rotina...</span>
       `;
       if (messagesContainer) {
         messagesContainer.appendChild(thinkingEl);
@@ -4301,7 +4288,7 @@ class AgiteMeApp {
       },
       {
         grade: 2,
-        title: 'Guerreiro de Aço',
+        title: 'Atleta Dedicado',
         color: '#fbbf24',
         range: '5 a 14 treinos',
         minWorkouts: 5,
@@ -4316,7 +4303,7 @@ class AgiteMeApp {
       },
       {
         grade: 3,
-        title: 'Guardião do Templo',
+        title: 'Atleta Avançado',
         color: '#ec4899',
         range: '15 a 29 treinos',
         minWorkouts: 15,
@@ -4332,7 +4319,7 @@ class AgiteMeApp {
       },
       {
         grade: 4,
-        title: 'Titã',
+        title: 'Elite',
         color: '#c084fc',
         range: '30+ treinos',
         minWorkouts: 30,
@@ -4357,26 +4344,26 @@ class AgiteMeApp {
                 </svg>
               </div>
               <div>
-                <h3 style="font-family: var(--font-carved); font-size: 1.15rem; color: #fff; margin: 0;">SISTEMA DE HONRA</h3>
-                <small style="color: var(--neon-cyan); font-size: 0.68rem; letter-spacing: 0.5px;">PATENTES VS. INSÍGNIAS</small>
+                <h3 style="font-family: var(--font-carved); font-size: 1.15rem; color: #fff; margin: 0;">Sistema de Evolução</h3>
+                <small style="color: var(--neon-cyan); font-size: 0.72rem;">Níveis e conquistas</small>
               </div>
             </div>
-            <button id="btn-close-honor-modal" style="background: none; border: none; color: var(--concrete-400); font-size: 1.6rem; cursor: pointer; line-height: 1;">&times;</button>
+            <button id="btn-close-honor-modal" aria-label="Fechar" style="background: none; border: none; color: var(--concrete-400); font-size: 1.6rem; cursor: pointer; line-height: 1;">&times;</button>
           </div>
 
           <!-- Comparativo Didático -->
           <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 12px 14px; margin-bottom: 16px;">
-            <div style="font-size: 0.8rem; color: #fff; font-weight: 700; margin-bottom: 6px;">Qual a diferença entre Patente e Insígnia?</div>
+            <div style="font-size: 0.8rem; color: #fff; font-weight: 700; margin-bottom: 6px;">Como funciona sua progressão</div>
             <div style="font-size: 0.74rem; color: var(--concrete-300); line-height: 1.5;">
-              • <strong style="color: #38bdf8;">Patente</strong>: É a sua <strong>graduação marcial contínua</strong> (seu nível geral). Conforme você bate treinos no templo, seu nível sobe e o brasão ganha novas formas e metais sagrados.<br/><br/>
-              • <strong style="color: #ec4899;">Insígnias</strong>: São <strong>conquistas e medalhas de honra</strong> desbloqueadas por cumprir façanhas pontuais (ex: bater o 1º treino, acumular 5 toneladas, manter 3 dias de streak, etc.).
+              • <strong style="color: #38bdf8;">Nível</strong>: Evolui continuamente conforme a quantidade de treinos concluídos no seu histórico.<br/><br/>
+              • <strong style="color: #ec4899;">Conquistas</strong>: Desbloqueadas por marcos específicos (primeiro treino, constância semanal, carga acumulada e uso do Oráculo).
             </div>
           </div>
 
-          <!-- Os 4 Graus Dinâmicos com Movimento -->
+          <!-- Os 4 Níveis -->
           <div style="margin-bottom: 18px;">
-            <div style="font-family: var(--font-hud); font-size: 0.72rem; color: var(--concrete-400); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 10px;">
-              AS 4 PATENTES CÓSMICAS
+            <div style="font-family: var(--font-sans); font-size: 0.74rem; font-weight: 600; color: var(--concrete-400); margin-bottom: 10px;">
+              Os 4 níveis de treino
             </div>
             <div style="display: flex; flex-direction: column; gap: 8px;">
               ${ranksConfig.map(r => {
@@ -4517,12 +4504,12 @@ class AgiteMeApp {
               </div>
               <div>
                 <h3 style="font-family: var(--font-carved); font-size: 1.05rem; color: #fff; margin: 0;">
-                  EDITAR PERFIL
+                  Editar perfil
                 </h3>
-                <small style="color: var(--neon-cyan); font-size: 0.68rem;">Personalize suas métricas, foto e aura do templo</small>
+                <small style="color: var(--neon-cyan); font-size: 0.72rem;">Suas medidas, foto e cor do perfil</small>
               </div>
             </div>
-            <button id="btn-close-profile-manager" style="background: none; border: none; color: var(--concrete-400); font-size: 1.6rem; cursor: pointer;">&times;</button>
+            <button id="btn-close-profile-manager" aria-label="Fechar" style="background: none; border: none; color: var(--concrete-400); font-size: 1.6rem; cursor: pointer;">&times;</button>
           </div>
 
           <!-- 1. Destaque do Avatar Atual com Aura Viva -->
@@ -4552,8 +4539,8 @@ class AgiteMeApp {
           <div style="background: rgba(0,0,0,0.3); border-radius: 12px; padding: 14px; margin-bottom: 12px; border: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; gap: 12px;">
             <!-- Campo Nome -->
             <div>
-              <label style="display: block; font-size: 0.68rem; color: var(--concrete-300); font-weight: 700; text-transform: uppercase; margin-bottom: 5px; font-family: var(--font-hud); letter-spacing: 0.5px;">
-                Nome do Guerreiro
+              <label style="display: block; font-size: 0.72rem; color: var(--concrete-300); font-weight: 600; margin-bottom: 5px; font-family: var(--font-sans);">
+                Seu nome
               </label>
               <input 
                 type="text" 
@@ -4617,7 +4604,7 @@ class AgiteMeApp {
                       type="button" 
                       class="profile-goal-btn" 
                       data-goal="${g.key}"
-                      style="padding: 8px; border-radius: 8px; font-size: 0.74rem; font-weight: 600; cursor: pointer; text-align: center; border: 1px solid ${isSel ? 'var(--neon-cyan)' : 'rgba(255,255,255,0.12)'}; background: ${isSel ? 'rgba(56,189,248,0.18)' : 'rgba(255,255,255,0.03)'}; color: ${isSel ? '#fff' : 'var(--concrete-300)'}; transition: all 0.2s;"
+                      style="padding: 8px; border-radius: 8px; font-size: 0.74rem; font-weight: 600; cursor: pointer; text-align: center; border: 1px solid ${isSel ? 'var(--neon-cyan)' : 'rgba(255,255,255,0.12)'}; background: ${isSel ? 'rgba(56,189,248,0.18)' : 'rgba(255,255,255,0.03)'}; color: ${isSel ? '#fff' : 'var(--concrete-300)'}; transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.15s ease-out;"
                     >
                       ${g.label}
                     </button>
@@ -4639,7 +4626,7 @@ class AgiteMeApp {
                       type="button" 
                       class="profile-freq-btn" 
                       data-freq="${freq}"
-                      style="flex: 1; padding: 7px 4px; border-radius: 8px; font-size: 0.74rem; font-weight: 700; cursor: pointer; text-align: center; border: 1px solid ${isSel ? 'var(--baby-pink)' : 'rgba(255,255,255,0.12)'}; background: ${isSel ? 'rgba(236,72,153,0.18)' : 'rgba(255,255,255,0.03)'}; color: ${isSel ? '#fff' : 'var(--concrete-300)'}; transition: all 0.2s;"
+                      style="flex: 1; padding: 7px 4px; border-radius: 8px; font-size: 0.74rem; font-weight: 700; cursor: pointer; text-align: center; border: 1px solid ${isSel ? 'var(--baby-pink)' : 'rgba(255,255,255,0.12)'}; background: ${isSel ? 'rgba(236,72,153,0.18)' : 'rgba(255,255,255,0.03)'}; color: ${isSel ? '#fff' : 'var(--concrete-300)'}; transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.15s ease-out;"
                     >
                       ${freq}x
                     </button>
@@ -4714,7 +4701,7 @@ class AgiteMeApp {
 
               <div style="display: flex; gap: 8px;">
                 <button id="btn-apply-custom-aura" type="button" class="btn-enter-temple" style="flex: 1; padding: 7px 10px; font-size: 0.72rem;">
-                  Consagrar Tom
+                  Aplicar cor
                 </button>
                 <button id="btn-close-custom-panel" type="button" style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: var(--concrete-300); border-radius: 8px; padding: 7px 10px; font-size: 0.72rem; cursor: pointer;">
                   Fechar
@@ -4729,7 +4716,7 @@ class AgiteMeApp {
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="20 6 9 17 4 12"/>
             </svg>
-            SALVAR ALTERAÇÕES DO PERFIL
+            SALVAR PERFIL
           </button>
 
           <!-- 5. Sincronização em Nuvem Supabase -->
@@ -5764,10 +5751,10 @@ class AgiteMeApp {
 
             <div style="margin: 4px 0 14px;">
               <h2 class="onboarding-apple-title" style="font-size: 1.6rem; text-align: left; margin: 0 0 6px;">
-                CRIE SUA CONTA
+                Crie sua conta
               </h2>
               <p class="onboarding-apple-desc" style="text-align: left; max-width: 100%; font-size: 0.84rem; margin: 0;">
-                Sincronize seu templo na nuvem para treinar no iPhone, Mac ou qualquer dispositivo com segurança.
+                Sincronize seus treinos na nuvem para acessar no iPhone, Mac ou em qualquer dispositivo.
               </p>
             </div>
 
@@ -5811,7 +5798,7 @@ class AgiteMeApp {
                 <div class="demo-badge-pill">DEMO</div>
                 <div class="demo-card-body">
                   <strong>Carregar Dados de Demonstração</strong>
-                  <span>Explore o templo com treinos, históricos e conquistas preenchidos</span>
+                  <span>Explore o app com treinos, histórico e conquistas preenchidos</span>
                 </div>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
               </button>
@@ -5903,13 +5890,13 @@ class AgiteMeApp {
 
         submitBtn.disabled = true;
         const origText = submitBtn.querySelector('span').textContent;
-        submitBtn.querySelector('span').textContent = 'Sincronizando com o templo...';
+        submitBtn.querySelector('span').textContent = 'Salvando conta na nuvem...';
         errorBox.style.display = 'none';
 
         try {
           if (authMode === 'signup') {
             const res = await SupabaseService.signUp(email, password, {
-              name: name || 'Guerreiro',
+              name: name || 'Atleta',
               auraColor: '#cbd5e1'
             });
 
@@ -5949,8 +5936,8 @@ class AgiteMeApp {
             this.renderCurrentTab();
 
             this.showCosmicModalAlert({
-              title: 'CONTA CRIADA',
-              message: 'Seu perfil foi criado e sincronizado com sucesso na nuvem do Templo!',
+              title: 'Conta criada',
+              message: 'Seu perfil foi criado e sincronizado com sucesso na nuvem.',
               type: 'success'
             });
           } else {
@@ -6153,7 +6140,7 @@ class AgiteMeApp {
               </span>
               <div class="ext-btn-texts">
                 <strong>MuscleWiki 3D</strong>
-                <small>Anatomia & Guia ↗</small>
+                <small>Anatomia e guia</small>
               </div>
             </a>
             <a href="${exercise.youtubeUrl}" target="_blank" rel="noopener noreferrer" class="ext-guide-btn youtube-btn">
@@ -6164,13 +6151,13 @@ class AgiteMeApp {
               </span>
               <div class="ext-btn-texts">
                 <strong>Vídeo no YouTube</strong>
-                <small>Execução em vídeo ↗</small>
+                <small>Execução em vídeo</small>
               </div>
             </a>
           </div>
 
           <button id="btn-done-ex-modal" class="btn-enter-temple" style="padding: 13px;">
-            VOLTAR AO TREINO
+            Voltar ao treino
           </button>
         </div>
       </div>
@@ -6324,11 +6311,11 @@ class AgiteMeApp {
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="20 6 9 17 4 12"/>
               </svg>
-              <span>TREINO CONSAGRADO</span>
+              <span>Treino concluído</span>
             </div>
             <h2 class="celebration-title" style="margin-bottom: 2px;">${workout.routineTitle || 'Treino do Dia'}</h2>
             <div class="celebration-subtitle" style="margin-bottom: 14px;">
-              Registre sua foto e nota do treino para eternizar no calendário.
+              Registre sua foto e nota do treino para salvar no calendário.
             </div>
           </div>
 
